@@ -43,7 +43,7 @@ Reading a project must never run it. EcmaScope is built around that rule:
 ## Family
 
 EcmaScope is the first of a small family of code-model servers for CodeCivitas.
-Planned next: [SerpentScope](https://github.com/gregordadera/SerpentScope) for Python, then
+Also in development: [SerpentScope](https://github.com/gregordadera/SerpentScope) for Python,
 [GopherScope](https://github.com/gregordadera/GopherScope) for Go,
 [ElephantScope](https://github.com/gregordadera/ElephantScope) for PHP and
 [IslandScope](https://github.com/gregordadera/IslandScope) for Java and Kotlin.
