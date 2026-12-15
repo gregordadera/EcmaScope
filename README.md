@@ -40,13 +40,11 @@ Reading a project must never run it. EcmaScope is built around that rule:
   anything but the project and the compiler.
 - Nothing outside the project's repository is read, and the only file written is the model you ask for.
 
-## Family
+## Made for CodeCivitas
 
-EcmaScope is the first of a small family of code-model servers for CodeCivitas.
-Also in development: [SerpentScope](https://github.com/gregordadera/SerpentScope) for Python,
-[GopherScope](https://github.com/gregordadera/GopherScope) for Go,
-[ElephantScope](https://github.com/gregordadera/ElephantScope) for PHP and
-[IslandScope](https://github.com/gregordadera/IslandScope) for Java and Kotlin.
+EcmaScope writes its model for [CodeCivitas](https://github.com/gregordadera/CodeCivitas), which shows code as a city
+you can walk through with your AI agent. CodeCivitas lists every analyzer it can show, with its languages and status:
+[Where do the facts come from?](https://github.com/gregordadera/CodeCivitas#where-do-the-facts-come-from)
 
 ## License
 
