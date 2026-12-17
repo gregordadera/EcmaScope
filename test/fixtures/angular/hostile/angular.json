@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "projects": {
+    "hostile": {
+      "root": "",
+      "architect": {
+        "build": { "builder": "./tools/builder.js:build", "options": {} }
+      }
+    }
+  }
+}

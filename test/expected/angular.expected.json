@@ -1,0 +1,915 @@
+{
+  "schema": "codecivitas.model/0.1",
+  "source": {
+    "provider": "ecmascope",
+    "providerVersion": "*",
+    "solution": "orders",
+    "mappingVersion": 1,
+    "revision": "r2:*-*",
+    "buildInputs": "sha256:*",
+    "counts": {
+      "projects": 1,
+      "types": 12,
+      "members": 16,
+      "edges": 9,
+      "memberEdges": 16
+    },
+    "analyzedAt": "2026-01-01T00:00:00.000Z",
+    "parts": [
+      "members",
+      "memberEdgesCompact",
+      "notes",
+      "summaries",
+      "httpCalls"
+    ]
+  },
+  "projects": [
+    {
+      "id": "p:@example/orders",
+      "name": "@example/orders",
+      "path": "package.json",
+      "folder": null,
+      "isTest": false,
+      "analyzed": true,
+      "language": "typescript",
+      "publicApi": {
+        "value": "internal",
+        "source": "explicit"
+      }
+    }
+  ],
+  "types": [
+    {
+      "id": "t:@example/orders|src/app/badges",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "badges",
+      "qualifiedName": "@example/orders|src/app/badges",
+      "kind": "class",
+      "nativeKind": "module",
+      "access": "internal",
+      "modifiers": [
+        "static"
+      ],
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/badges.ts",
+          "start": 1,
+          "end": 10
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 0,
+        "members": 0,
+        "methods": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/badges#BadgesComponent",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "BadgesComponent",
+      "qualifiedName": "@example/orders|src/app/badges#BadgesComponent",
+      "kind": "class",
+      "access": "internal",
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/badges.ts",
+          "start": 9,
+          "end": 10
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 2,
+        "members": 1,
+        "methods": 1,
+        "complexity": 1
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/badges#OnBadgeComponent",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "OnBadgeComponent",
+      "qualifiedName": "@example/orders|src/app/badges#OnBadgeComponent",
+      "kind": "class",
+      "access": "internal",
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/badges.ts",
+          "start": 4,
+          "end": 7
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 4,
+        "members": 2,
+        "methods": 1,
+        "complexity": 3
+      },
+      "summary": "Two components in one file, one of them with a template in quotes and a line break written as `\\n`."
+    },
+    {
+      "id": "t:@example/orders|src/app/money.pipe",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "money.pipe",
+      "qualifiedName": "@example/orders|src/app/money.pipe",
+      "kind": "class",
+      "nativeKind": "module",
+      "access": "internal",
+      "modifiers": [
+        "static"
+      ],
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/money.pipe.ts",
+          "start": 1,
+          "end": 8
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 0,
+        "members": 0,
+        "methods": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/money.pipe#MoneyPipe",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "MoneyPipe",
+      "qualifiedName": "@example/orders|src/app/money.pipe#MoneyPipe",
+      "kind": "class",
+      "access": "internal",
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/money.pipe.ts",
+          "start": 3,
+          "end": 8
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 6,
+        "members": 1,
+        "methods": 1,
+        "complexity": 1
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/order",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "order",
+      "qualifiedName": "@example/orders|src/app/order",
+      "kind": "class",
+      "nativeKind": "module",
+      "access": "internal",
+      "modifiers": [
+        "static"
+      ],
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/order.ts",
+          "start": 1,
+          "end": 9
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 0,
+        "members": 0,
+        "methods": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/order#Customer",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "Customer",
+      "qualifiedName": "@example/orders|src/app/order#Customer",
+      "kind": "interface",
+      "access": "internal",
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/order.ts",
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 3,
+        "members": 1,
+        "methods": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/order#Order",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "Order",
+      "qualifiedName": "@example/orders|src/app/order#Order",
+      "kind": "interface",
+      "access": "internal",
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/order.ts",
+          "start": 5,
+          "end": 9
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 5,
+        "members": 3,
+        "methods": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/order-list.component",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "order-list.component",
+      "qualifiedName": "@example/orders|src/app/order-list.component",
+      "kind": "class",
+      "nativeKind": "module",
+      "access": "internal",
+      "modifiers": [
+        "static"
+      ],
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/order-list.component.ts",
+          "start": 1,
+          "end": 22
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 0,
+        "members": 0,
+        "methods": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "OrderListComponent",
+      "qualifiedName": "@example/orders|src/app/order-list.component#OrderListComponent",
+      "kind": "class",
+      "access": "internal",
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/order-list.component.ts",
+          "start": 6,
+          "end": 22
+        },
+        {
+          "path": "src/app/order-list.component.html",
+          "start": 1,
+          "end": 10
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 24,
+        "members": 5,
+        "methods": 3,
+        "complexity": 6
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/order-row.component",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "order-row.component",
+      "qualifiedName": "@example/orders|src/app/order-row.component",
+      "kind": "class",
+      "nativeKind": "module",
+      "access": "internal",
+      "modifiers": [
+        "static"
+      ],
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/order-row.component.ts",
+          "start": 1,
+          "end": 15
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 0,
+        "members": 0,
+        "methods": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "id": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "project": "p:@example/orders",
+      "ns": "src.app",
+      "name": "OrderRowComponent",
+      "qualifiedName": "@example/orders|src/app/order-row.component#OrderRowComponent",
+      "kind": "class",
+      "access": "internal",
+      "outer": null,
+      "files": [
+        {
+          "path": "src/app/order-row.component.ts",
+          "start": 4,
+          "end": 15
+        }
+      ],
+      "generated": false,
+      "metrics": {
+        "loc": 11,
+        "members": 3,
+        "methods": 1,
+        "complexity": 2
+      }
+    }
+  ],
+  "members": [
+    {
+      "id": "m:@example/orders|src/app/badges#BadgesComponent.~template",
+      "type": "t:@example/orders|src/app/badges#BadgesComponent",
+      "name": "~template",
+      "kind": "method",
+      "nativeKind": "template",
+      "access": "private",
+      "file": 0,
+      "start": 9,
+      "end": 9,
+      "loc": 1,
+      "complexity": 1
+    },
+    {
+      "id": "m:@example/orders|src/app/badges#OnBadgeComponent.on",
+      "type": "t:@example/orders|src/app/badges#OnBadgeComponent",
+      "name": "on",
+      "kind": "field",
+      "access": "public",
+      "file": 0,
+      "start": 6,
+      "end": 6,
+      "loc": 1,
+      "signature": "on"
+    },
+    {
+      "id": "m:@example/orders|src/app/badges#OnBadgeComponent.~template",
+      "type": "t:@example/orders|src/app/badges#OnBadgeComponent",
+      "name": "~template",
+      "kind": "method",
+      "nativeKind": "template",
+      "access": "private",
+      "file": 0,
+      "start": 4,
+      "end": 4,
+      "loc": 1,
+      "complexity": 3
+    },
+    {
+      "id": "m:@example/orders|src/app/money.pipe#MoneyPipe.transform",
+      "type": "t:@example/orders|src/app/money.pipe#MoneyPipe",
+      "name": "transform",
+      "kind": "method",
+      "access": "public",
+      "file": 0,
+      "start": 5,
+      "end": 7,
+      "loc": 3,
+      "complexity": 1,
+      "signature": "transform(value: number): string"
+    },
+    {
+      "id": "m:@example/orders|src/app/order#Customer.name",
+      "type": "t:@example/orders|src/app/order#Customer",
+      "name": "name",
+      "kind": "property",
+      "access": "public",
+      "file": 0,
+      "start": 2,
+      "end": 2,
+      "loc": 1,
+      "signature": "name: string"
+    },
+    {
+      "id": "m:@example/orders|src/app/order#Order.customer",
+      "type": "t:@example/orders|src/app/order#Order",
+      "name": "customer",
+      "kind": "property",
+      "access": "public",
+      "file": 0,
+      "start": 8,
+      "end": 8,
+      "loc": 1,
+      "signature": "customer: Customer"
+    },
+    {
+      "id": "m:@example/orders|src/app/order#Order.id",
+      "type": "t:@example/orders|src/app/order#Order",
+      "name": "id",
+      "kind": "property",
+      "access": "public",
+      "file": 0,
+      "start": 6,
+      "end": 6,
+      "loc": 1,
+      "signature": "id: number"
+    },
+    {
+      "id": "m:@example/orders|src/app/order#Order.total",
+      "type": "t:@example/orders|src/app/order#Order",
+      "name": "total",
+      "kind": "property",
+      "access": "public",
+      "file": 0,
+      "start": 7,
+      "end": 7,
+      "loc": 1,
+      "signature": "total: number"
+    },
+    {
+      "id": "m:@example/orders|src/app/order-list.component#OrderListComponent.busy",
+      "type": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "name": "busy",
+      "kind": "field",
+      "access": "public",
+      "file": 0,
+      "start": 13,
+      "end": 13,
+      "loc": 1,
+      "signature": "busy"
+    },
+    {
+      "id": "m:@example/orders|src/app/order-list.component#OrderListComponent.orders",
+      "type": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "name": "orders",
+      "kind": "field",
+      "access": "public",
+      "file": 0,
+      "start": 12,
+      "end": 12,
+      "loc": 1,
+      "signature": "orders: Order[]"
+    },
+    {
+      "id": "m:@example/orders|src/app/order-list.component#OrderListComponent.save",
+      "type": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "name": "save",
+      "kind": "method",
+      "access": "public",
+      "file": 0,
+      "start": 15,
+      "end": 17,
+      "loc": 3,
+      "complexity": 2,
+      "signature": "save(order: Order): void"
+    },
+    {
+      "id": "m:@example/orders|src/app/order-list.component#OrderListComponent.total",
+      "type": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "name": "total",
+      "kind": "property",
+      "access": "public",
+      "file": 0,
+      "start": 19,
+      "end": 21,
+      "loc": 3,
+      "complexity": 1,
+      "signature": "get total(): number"
+    },
+    {
+      "id": "m:@example/orders|src/app/order-list.component#OrderListComponent.~template",
+      "type": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "name": "~template",
+      "kind": "method",
+      "nativeKind": "template",
+      "access": "private",
+      "file": 1,
+      "start": 1,
+      "end": 10,
+      "loc": 9,
+      "complexity": 3
+    },
+    {
+      "id": "m:@example/orders|src/app/order-row.component#OrderRowComponent.row",
+      "type": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "name": "row",
+      "kind": "field",
+      "access": "public",
+      "file": 0,
+      "start": 13,
+      "end": 13,
+      "loc": 1,
+      "signature": "row!: Order"
+    },
+    {
+      "id": "m:@example/orders|src/app/order-row.component#OrderRowComponent.saved",
+      "type": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "name": "saved",
+      "kind": "field",
+      "access": "public",
+      "file": 0,
+      "start": 14,
+      "end": 14,
+      "loc": 1,
+      "signature": "saved"
+    },
+    {
+      "id": "m:@example/orders|src/app/order-row.component#OrderRowComponent.~template",
+      "type": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "name": "~template",
+      "kind": "method",
+      "nativeKind": "template",
+      "access": "private",
+      "file": 0,
+      "start": 6,
+      "end": 10,
+      "loc": 2,
+      "complexity": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "t:@example/orders|src/app/badges#BadgesComponent",
+      "to": "t:@example/orders|src/app/badges#OnBadgeComponent",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "t:@example/orders|src/app/order#Order",
+      "to": "t:@example/orders|src/app/order#Customer",
+      "kind": "use",
+      "count": 1
+    },
+    {
+      "from": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "to": "t:@example/orders|src/app/money.pipe#MoneyPipe",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "to": "t:@example/orders|src/app/money.pipe#MoneyPipe",
+      "kind": "use",
+      "count": 1
+    },
+    {
+      "from": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "to": "t:@example/orders|src/app/order#Order",
+      "kind": "use",
+      "count": 5
+    },
+    {
+      "from": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "to": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "t:@example/orders|src/app/order-list.component#OrderListComponent",
+      "to": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "kind": "use",
+      "count": 3
+    },
+    {
+      "from": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "to": "t:@example/orders|src/app/order#Customer",
+      "kind": "use",
+      "count": 1
+    },
+    {
+      "from": "t:@example/orders|src/app/order-row.component#OrderRowComponent",
+      "to": "t:@example/orders|src/app/order#Order",
+      "kind": "use",
+      "count": 4
+    }
+  ],
+  "memberEdgesCompact": {
+    "kinds": [
+      "call",
+      "use"
+    ],
+    "rows": [
+      [
+        2,
+        1,
+        1,
+        2
+      ],
+      [
+        10,
+        6,
+        1,
+        2
+      ],
+      [
+        10,
+        9,
+        1,
+        2
+      ],
+      [
+        11,
+        7,
+        1,
+        1
+      ],
+      [
+        11,
+        9,
+        1,
+        1
+      ],
+      [
+        12,
+        8,
+        1,
+        1
+      ],
+      [
+        12,
+        9,
+        1,
+        1
+      ],
+      [
+        12,
+        10,
+        0,
+        1
+      ],
+      [
+        12,
+        11,
+        1,
+        1
+      ],
+      [
+        12,
+        13,
+        1,
+        1
+      ],
+      [
+        12,
+        14,
+        1,
+        1
+      ],
+      [
+        15,
+        4,
+        1,
+        1
+      ],
+      [
+        15,
+        5,
+        1,
+        1
+      ],
+      [
+        15,
+        7,
+        1,
+        1
+      ],
+      [
+        15,
+        13,
+        1,
+        4
+      ],
+      [
+        15,
+        14,
+        1,
+        1
+      ]
+    ]
+  },
+  "warnings": [
+    "1 imported package is not installed; relations that need its types are missing: @angular/core",
+    "8 of 11 calls (73 %) lead to something that could not be found, and have no relation: 8 of an import that leads nowhere.",
+    "Templates name 2 elements that are no HTML or SVG: 2 lead to a component of the project, 0 fit more than one and have no relation, 0 fit none of the project and have no relation.",
+    "Templates use 1 pipe: 1 of the project, 0 from elsewhere without a relation.",
+    "Expressions in templates name 13 things: 11 lead to a member of the component, 2 are declared by the template itself and have no relation, 0 lead to nothing that could be found."
+  ],
+  "analyses": {
+    "members": {
+      "version": 1,
+      "ids": "Built from the name of the package, the path of the file in it and the written names. The path has no extension; %, # and | in it are written %25, %23 and %7C, and so are control characters.",
+      "typeIds": "A file is a module and has a type of its own, without a # in its ID. Type parameters are not part of an ID.",
+      "idForms": [
+        {
+          "name": "module",
+          "form": "t:<package>|<module>",
+          "example": "t:@example/shop|src/orders/pricing"
+        },
+        {
+          "name": "type",
+          "form": "t:<package>|<module>#<Type>",
+          "example": "t:@example/shop|src/orders/cart#Cart"
+        },
+        {
+          "name": "member of a module",
+          "form": "m:<package>|<module>#<name>",
+          "example": "m:@example/shop|src/orders/pricing#calculateTotal"
+        },
+        {
+          "name": "member of a type",
+          "form": "m:<package>|<module>#<Type>.<name>",
+          "example": "m:@example/shop|src/orders/cart#Cart.add"
+        },
+        {
+          "name": "static member, member of a namespace",
+          "form": "m:<package>|<module>#<Type>.<name>(static)",
+          "example": "m:@example/shop|src/orders/cart#Cart.empty(static)"
+        },
+        {
+          "name": "without a name in the code",
+          "form": "~top, ~call, ~new, ~index, ~static, ~export, ~template, default",
+          "example": "m:@example/shop|src/main#~top"
+        }
+      ],
+      "stable": "The same for the same code on every machine, with or without installed packages. Moving or renaming a file or a declaration changes IDs. The rules may still change before version 0.1.0 of EcmaScope.",
+      "complexity": "1 plus the decisions in the code: if, loops, case, catch, ?:, &&, ||, ?? and their assignments. Overloads, and the two accessors of a property, are one member and add up. Absent: no code to measure.",
+      "signature": "The declaration without its body, decorators and comments, on one line. The value of a constant is left out; long ones end in an ellipsis."
+    },
+    "edges": {
+      "version": 1,
+      "limits": [
+        "Only what the code says is a relation: call of a function, constructor, tag or JSX element; inherit of a written extends or implements; use of any other name. A class that merely fits an interface has no relation to it.",
+        "A call through an interface leads to the interface, not to the classes that implement it.",
+        "Calls on values of type any or unknown, of imports that lead nowhere (also path aliases that only a bundler knows), by names computed at run time and of what another call returns are not followed. warnings give the share of each.",
+        "Calls of parameters and of functions declared inside another stay inside the function around them and have no relation.",
+        "Packages that are not installed have no types: what their functions return is unknown, and so are calls on it.",
+        "A template relates from the member ~template of its component: elements and pipes call the component, directive or pipe of the project they fit, bindings use its inputs and outputs, and names use or call the members of the component they lead to.",
+        "Variables a template declares itself (#ref, @let, let- of ng-template, the item of @for and its $index, as of @if, $event) have no relation, nor has what is reached through them.",
+        "Elements, directives and pipes of libraries and of Angular itself have no relation. When more than one class of the project fits an element and the imports of the component or its module do not settle it, there is none either.",
+        "host, hostDirectives and host listeners are not read, and components created at run time (ViewContainerRef.createComponent, dialogs, routes) are not seen from templates.",
+        "Templates that are no written text or whose templateUrl lies outside the folder of the entry are not read. warnings name them."
+      ]
+    },
+    "roles": {
+      "version": 1,
+      "rules": [
+        {
+          "value": "Page",
+          "source": "rule",
+          "rule": "The page of an address: `page` in `app`, and a file in `pages`."
+        },
+        {
+          "value": "View",
+          "source": "rule",
+          "rule": "What stands around a page or in its place: `layout`, `template`, `loading`, `default`, `error`, `not-found` and their kin in `app`; `_app`, `_document`, `_error`, `404` and `500` in `pages`."
+        },
+        {
+          "value": "Endpoint",
+          "source": "rule",
+          "rule": "Answers requests with something other than a page: `route`, `sitemap`, `robots`, `manifest` and images made by code in `app`; a file in `pages/api`."
+        },
+        {
+          "value": "Middleware",
+          "source": "rule",
+          "rule": "Sees requests first: `middleware` or `proxy` beside `app` or `pages`."
+        },
+        {
+          "value": "Startup",
+          "source": "rule",
+          "rule": "Runs when the server or the browser starts: `instrumentation` and `instrumentation-client` beside `app` or `pages`."
+        }
+      ],
+      "values": [],
+      "limits": [
+        "Only the files that Next.js calls by their place and name get a role, in a folder with a next.config file or with a script that runs next. Other frameworks are not looked at, and no role means no more than that.",
+        "next.config is code and is not run: other page extensions and routes it adds are not seen.",
+        "A role written in the code with @ai role=\"…\" counts as written; @ai role=\"none\" keeps a rule from giving one."
+      ]
+    },
+    "notes": {
+      "version": 2,
+      "syntax": {
+        "keep": {
+          "example": "// @ai keep=\"<reason>\"",
+          "pattern": "^[ \\t]*(?://+|/\\*+|\\*+)[ \\t]*@ai[ \\t]+(?:[A-Za-z_][A-Za-z0-9_]*[ \\t]*=[ \\t]*\"[^\"]*\"[ \\t]+)*keep[ \\t]*=[ \\t]*\"(?<reason>[^\"]*)\""
+        },
+        "caution": {
+          "example": "// @ai caution=\"<reason>\"",
+          "pattern": "^[ \\t]*(?://+|/\\*+|\\*+)[ \\t]*@ai[ \\t]+(?:[A-Za-z_][A-Za-z0-9_]*[ \\t]*=[ \\t]*\"[^\"]*\"[ \\t]+)*caution[ \\t]*=[ \\t]*\"(?<reason>[^\"]*)\""
+        }
+      },
+      "placement": "lineBeforeDeclaration",
+      "aiTags": {
+        "example": "// @ai role=\"Repository\"",
+        "typeKeys": [
+          "context",
+          "domain",
+          "role",
+          "layer",
+          "priority",
+          "complexity",
+          "sideEffects",
+          "stability",
+          "responsibility",
+          "pattern",
+          "dependencyType",
+          "determinism",
+          "dataAccess",
+          "interaction",
+          "validation",
+          "errorHandling"
+        ],
+        "memberKeys": [
+          "context",
+          "domain",
+          "role",
+          "layer",
+          "priority",
+          "complexity",
+          "sideEffects",
+          "stability"
+        ]
+      },
+      "signs": {
+        "obsolete": "The JSDoc tag @deprecated, with the text that follows it on its line.",
+        "task": "A comment line that starts with one of the task keywords in capitals, anywhere in the file; it belongs to the innermost declaration around it, or to the module.",
+        "taskKeywords": [
+          "TODO",
+          "FIXME",
+          "HACK"
+        ],
+        "limits": [
+          "A note stands in a comment directly above the declaration, with no blank line between, or between its decorators. Above `export const a = 1, b = 2` it holds for both.",
+          "Keys and values are read as written: lower case, values in double quotes, one `@ai` line holds all its keys. Keys other than those in aiTags are not read.",
+          "Also read as keep: the JSDoc tag @public (form attribute), and eslint-disable or eslint-disable-next-line for no-unused-vars or @typescript-eslint/no-unused-vars directly above the declaration (form suppression). A rule turned off for a whole file is not.",
+          "A module has no line above it: notes stand on its declarations; task comments outside of them belong to the module."
+        ]
+      }
+    },
+    "summaries": {
+      "version": 1,
+      "types": 1,
+      "typesTotal": 7,
+      "members": 0,
+      "membersTotal": 12,
+      "summary": "The first sentence of the JSDoc comment (/** … */) directly above the declaration, up to its first tag, as plain text; {@link x} becomes its text. At most 300 characters.",
+      "limits": [
+        "Modules have none: a comment at the top of a file is not taken for one.",
+        "Comments that start with // or /* are no documentation."
+      ]
+    },
+    "generated": {
+      "version": 1,
+      "limits": [
+        "Told by the text alone, nothing is run: a file whose comments before the first code say @generated, auto-generated or do not edit, or whose name ends in .generated.*, .g.ts or .g.tsx, or that lies in a folder __generated__.",
+        "A type is generated when every file it is declared in is."
+      ]
+    },
+    "httpCalls": {
+      "version": 1,
+      "total": 0,
+      "cap": 5000,
+      "byClient": {},
+      "meaning": "One entry per place in the code that sends an HTTP request, at the line where verb and address are named: what the code says, without the service that answers.",
+      "items": [],
+      "limits": [
+        "Recognized are fetch, XMLHttpRequest, Angular's HttpClient, axios, ky and ofetch, by their written import, and the client objects made from them; other libraries, such as node-fetch, got or superagent, and requests sent through code outside the project are not. WebSockets, EventSource, sendBeacon, GraphQL, gRPC and tRPC clients and data hooks such as useQuery or useSWR are no entries; what they send is one only where the project writes it with one of the clients above.",
+        "baseKnown false means the address is open at its front: a base comes before it that is set elsewhere, in configuration, in a client object, by an interceptor or at run time, and is not known here.",
+        "A base address set in configuration or at run time is not followed. What the address takes from run time, such as a parameter, a variable or what a call returns, stays an expression or a placeholder ${...}.",
+        "An interceptor for requests counts for the whole program it is registered in: on a client object, every call of that object has baseKnown false; on axios itself, every call of axios; with Angular's interceptors, every call of HttpClient.",
+        "Query and anchor are left out; a query that a helper function of the project adds stays a placeholder at the end of the path.",
+        "A function of the project that sends one request for its callers, with the address as a parameter of its own, unchanged or handed to an address builder, is a wrapper: each call of it is an entry with the client of the wrapper, the address it is given and baseKnown false. The request in its body stays an entry with the address as an expression, and its callers stand for it. A function that does nothing but hand its parameters on to a wrapper counts as the same wrapper; further stages are not followed, and neither are wrappers that take verb and address in an object, such as request({ method, url }).",
+        "Test code is left out: 0 calls in test files are counted here and not listed.",
+        "0 files had no relations from the compiler, being too much for it or too slow; calls in them are missing."
+      ]
+    }
+  }
+}

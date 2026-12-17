@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "plugins": [{ "name": "./plugin.js" }] },
+  "vueCompilerOptions": { "plugins": ["./plugin.js"] }
+}

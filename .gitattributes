@@ -1,0 +1,7 @@
+# Text files have LF in the repository and in the working tree, on every machine.
+* text=auto eol=lf
+# The hook is a shell script: it needs LF line endings on every machine.
+scripts/git-hooks/* text eol=lf
+# Test projects are compared byte by byte: same line endings on every machine.
+test/fixtures/** text eol=lf
+test/expected/** text eol=lf

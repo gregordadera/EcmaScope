@@ -1,0 +1,44 @@
+# Started by hand only: these runs cost minutes, and the tests run locally before every push.
+name: Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+        if: ${{ !cancelled() }}
+      # What fs.watch reports on this system, and whether the time of a folder follows its entries (watcher and store).
+      # The probes write in a folder of the runner only, and run where the checkout has them.
+      - name: Probe the watcher and folder times
+        if: ${{ !cancelled() && hashFiles('konzept/beobachtung/probe.mjs') != '' }}
+        run: |
+          node --version
+          node konzept/beobachtung/probe.mjs "$RUNNER_TEMP/probe"
+          node konzept/beobachtung/ordnerzeit.mjs "$RUNNER_TEMP"
+      # As users get it: packed, installed and started by its name.
+      - name: Try the packed command
+        if: ${{ !cancelled() }}
+        run: |
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npm install --global --prefix "$RUNNER_TEMP/global" "$RUNNER_TEMP"/ecmascope-*.tgz
+          cd "$RUNNER_TEMP"
+          global/bin/ecmascope export "$GITHUB_WORKSPACE" --out self.model.json
+          node -p "const m = JSON.parse(fs.readFileSync('self.model.json', 'utf8')); JSON.stringify(m.source)"

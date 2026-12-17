@@ -1,0 +1,6 @@
+{
+  "name": "@example/shop",
+  "private": true,
+  "type": "module",
+  "scripts": { "postinstall": "node would-run-code-of-the-project.js" }
+}

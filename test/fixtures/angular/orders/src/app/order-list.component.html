@@ -1,0 +1,11 @@
+<h1>Orders</h1>
+
+@if (busy) {
+  <p>Loading</p>
+} @else {
+  @for (o of orders; track o.id) {
+    <app-order-row [order]="o" (saved)="save($event)" />
+  }
+}
+<p>{{ total | money }}</p>
+

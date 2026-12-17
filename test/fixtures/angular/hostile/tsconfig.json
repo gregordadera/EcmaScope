@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "experimentalDecorators": true,
+    "plugins": [{ "name": "./tools/plugin.js" }]
+  },
+  "angularCompilerOptions": {
+    "plugins": ["./tools/plugin.js"],
+    "extendedDiagnostics": { "checks": { "./tools/plugin.js": "error" } }
+  },
+  "include": ["src"]
+}

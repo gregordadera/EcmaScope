@@ -2,3 +2,33 @@ EcmaScope
 Copyright (c) 2026 Gregor Dadera
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It is distributed together with these works of others, each under its own
+license, which is included in its package:
+
+- TypeScript, Copyright (c) Microsoft Corporation, Apache License 2.0
+- MCP TypeScript SDK (@modelcontextprotocol/server, @modelcontextprotocol/core),
+  Copyright (c) Anthropic, PBC, Apache License 2.0
+- OpenTelemetry API (@opentelemetry/api), Copyright The OpenTelemetry Authors,
+  Apache License 2.0
+- Zod, Copyright (c) 2025 Colin McDonnell, MIT License
+- Angular compiler (@angular/compiler), Copyright (c) 2010-2026 Google LLC,
+  MIT License
+- tslib, Copyright (c) Microsoft Corporation, BSD Zero Clause License (0BSD)
+- Vue language tools (@vue/language-core), Volar (@volar/language-core,
+  @volar/source-map), alien-signals and muggle-string, Copyright (c)
+  2021-present Johnson Chu, MIT License
+- src/compiler/vue-resolve.ts is adapted from Volar (@volar/typescript 2.4.33,
+  lib/resolveModuleName.js), Copyright (c) 2021-present Johnson Chu,
+  MIT License; the license text is in the head of that file
+- Vue compiler (@vue/compiler-dom, @vue/compiler-core, @vue/shared),
+  Copyright (c) 2018-present Yuxi (Evan) You, MIT License
+- Babel (@babel/parser, @babel/types, @babel/helper-string-parser,
+  @babel/helper-validator-identifier), Copyright (c) 2014-present Sebastian
+  McKenzie and other contributors, MIT License
+- path-browserify, Copyright (c) 2013 James Halliday, MIT License
+- picomatch, Copyright (c) 2017-present Jon Schlinkert, MIT License
+- entities, Copyright (c) Felix Böhm, BSD 2-Clause License
+- estree-walker, Copyright (c) 2015-20 its contributors, MIT License
+- source-map-js, Copyright (c) 2009-2011 Mozilla Foundation and contributors,
+  BSD 3-Clause License

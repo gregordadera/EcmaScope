@@ -1,0 +1,6 @@
+{
+  "name": "@example/hostile",
+  "private": true,
+  "dependencies": { "@angular/core": "^22.0.0" },
+  "scripts": { "postinstall": "node tools/builder.js" }
+}

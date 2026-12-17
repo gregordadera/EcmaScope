@@ -1,0 +1,54 @@
+{
+  "name": "ecmascope",
+  "version": "0.1.0",
+  "description": "Semantic code intelligence for TypeScript and JavaScript over MCP: find symbols and usages, and export a whole-project code model.",
+  "mcpName": "io.github.gregordadera/ecmascope",
+  "keywords": [
+    "typescript",
+    "javascript",
+    "mcp",
+    "code-analysis",
+    "code-model",
+    "architecture"
+  ],
+  "license": "Apache-2.0",
+  "author": "Gregor Dadera",
+  "homepage": "https://github.com/gregordadera/EcmaScope#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gregordadera/EcmaScope.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gregordadera/EcmaScope/issues"
+  },
+  "type": "module",
+  "bin": {
+    "ecmascope": "dist/cli/main.js"
+  },
+  "exports": {},
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@angular/compiler": "22.3.3",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@vue/language-core": "3.4.1",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "^24.19.5",
+    "vitest": "^5.1.2"
+  }
+}

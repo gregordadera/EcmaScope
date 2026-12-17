@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json
+.claude/skills/
+.claude/worktrees/
+*.tsbuildinfo
+*.model.json
+.codex-worktrees/

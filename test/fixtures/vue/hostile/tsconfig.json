@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["src/**/*"],
+  "vueCompilerOptions": { "plugins": ["./plugin.js"], "target": 2.7, "lib": "../outside" }
+}
