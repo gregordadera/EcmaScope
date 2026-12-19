@@ -34,15 +34,35 @@ request. Reading a project must not run it. This is what the code holds to, and 
   compiler process (`workerEnvironment` in `src/compiler/client.ts`). When they have already loaded a file of the
   project into EcmaScope itself, the command says so on start (`src/cli/run.ts`, with `src/cli/preload.ts`).
 
-**The compiler process is locked in by Node.js.** The TypeScript compiler runs in a process of its own, started with
+**The compiler process is restricted by Node.js.** The TypeScript compiler runs in a process of its own, started with
 the Node.js permission model (`Compiler` and `workerPermissions` in `src/compiler/client.ts`):
 
 - `--permission` with `--allow-fs-read` for three places only: the root of the project, EcmaScope's own code, and the
   folders of the compiler and the template parser. No `--allow-fs-write`, `--allow-child-process`, `--allow-worker`,
-  `--allow-addons` or `--allow-wasi` is given, so Node.js refuses writing, starting programs, threads and native
-  modules there, whatever code runs in it.
+  `--allow-addons` or `--allow-wasi` is given, so Node.js refuses that process writing through `node:fs`, starting
+  programs and threads, and loading native modules.
+- `--no-experimental-sqlite`: the permission model of Node.js 24 does not cover the built-in `node:sqlite`, which
+  opens and creates database files, so the process gets no such module. Should a later Node.js offer it all the same,
+  the process ends before it reads any file of the project (`src/compiler/lockdown.ts`).
+- `--trace-event-file-pattern` set to the null device: Node.js 24 lets `node:trace_events` write its trace file without
+  any right to write, so whatever is written there is thrown away.
+- `--diagnostic-dir` set to the null device: Node.js 24 lets `v8.setHeapSnapshotNearHeapLimit` write a snapshot of the
+  heap without any right to write; it is thrown away too.
+- `--freeze-flags-after-init`: a flag of V8 set at run time (`v8.setFlagsFromString`) can make V8 write files, which no
+  right covers. Such a call ends the process.
+- `process._debugProcess`, `process.kill` and `process._kill` are removed before anything else is loaded
+  (`src/compiler/lockdown.ts`), as the permission model does not cover them: the first starts the debugger of another
+  Node.js process of the same user, EcmaScope itself among them, and that runs what it is told with all rights; on Linux
+  and macOS a signal does the same. Where one of them cannot be removed, the process ends before it reads any file of
+  the project.
+- `--disable-sigusr1`: no signal starts the debugger of the compiler process itself.
 - `--disallow-code-generation-from-strings`: no `eval` and no `new Function` in that process.
 - `--max-old-space-size`: a project that needs too much memory ends that process, not your machine.
+
+The permission model is a second line behind the code, not a sandbox: Node.js documents that it does not protect
+against malicious code. For example, code running in that process could change the priority of other processes of the
+same user (`os.setPriority`), and under Node.js 24 it could open network connections, also to a debugger that another
+program already has open. That no code of the project runs there rests on what is said above.
 
 **No other program is started.** The only process EcmaScope starts is its own compiler process (`fork` in
 `src/compiler/client.ts`; the analysis itself runs in a thread of the same program, `src/session/thread.ts`). It does
@@ -56,7 +76,8 @@ the package or the folder you name (`surroundings` in `src/intake/project.ts`). 
   `warnings`), and every file the compiler asks for passes one check: inside the root, also behind a link (`Disk` in
   `src/compiler/disk.ts`). A `tsconfig.json` that
   points outside, through `extends`, `paths` or project references, does not widen it.
-- Beyond this check in the code, Node.js itself keeps the compiler process from reading anything else (above).
+- Besides this check in the code, Node.js refuses the compiler process to read a path outside the places named above.
+  It does follow a link that lies inside one of them: for links, the check in the code is what holds.
 
 **The model is written where you ask, and only a model is ever replaced.** Before any work, the place is checked
 (`checkOutput` in `src/model/write.ts`): it must be a `.json` file; an existing file there is replaced only when it is

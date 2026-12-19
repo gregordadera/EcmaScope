@@ -5,8 +5,9 @@ explains the messages you are most likely to see, and what to do.
 
 ## "EcmaScope needs Node.js 24.15.0 or later"
 
-EcmaScope checks the version of Node.js before it loads anything else. It relies on the permission model of Node.js
-to keep the compiler process inside the project, and the parser of Angular templates it brings along needs 24.15.
+EcmaScope checks the version of Node.js before it loads anything else. It starts its compiler process under the
+permission model of Node.js, as a second line behind its own checks ([SECURITY.md](../SECURITY.md)), and the parser of
+Angular templates it brings along needs 24.15.
 
 Install a current Node.js from [nodejs.org](https://nodejs.org) or switch with your version manager (`nvm use 24`,
 `fnm use 24`, `volta install node@24`). Agents start the command with the Node.js they find on their `PATH`, which

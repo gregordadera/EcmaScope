@@ -118,7 +118,9 @@ test("the name of the file depends on the entry, and is the same for the same en
   expect(c.name).not.toBe(a.name);
   expect(a.material).toContain(process.versions.v8);
   // The versions of what EcmaScope depends on, from its package.json.
-  expect(a.material).toEqual(expect.arrayContaining(["typescript 6.0.3", "@angular/compiler 22.3.3", "@vue/language-core 3.4.1"]));
+  const { dependencies } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { dependencies: Record<string, string> };
+  expect(a.material).toEqual(expect.arrayContaining(["typescript", "@angular/compiler", "@vue/language-core"].map(name => `${name} ${dependencies[name]}`)));
+  expect(dependencies.typescript).toBe("6.0.3");
 });
 
 /** Each way a file can be wrong: what is done to it, and what the note says. */

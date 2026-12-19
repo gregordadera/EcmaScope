@@ -2,7 +2,7 @@
 
 Semantic code intelligence for TypeScript and JavaScript over MCP.
 
-> **Status: 0.1.0, the first release, a preview.** Install it with `npm install -g ecmascope` (Node.js 24.15 or later) and
+> **Status: 0.1.1, a preview.** Install it with `npm install -g ecmascope` (Node.js 24.15 or later) and
 > add `ecmascope mcp` to your agent as [docs/setup.md](docs/setup.md) says. The command `ecmascope export` reads a
 > package or a whole workspace and writes its files, types and members and the relations between them as a model,
 > knows what Next.js calls in an app and what the templates of Angular components and Vue files name. Nuxt projects are
@@ -197,8 +197,10 @@ Reading a project must not run it.
   2 MB inside the folder you name; any other is named in `warnings`.
 - Vue files are read with the tools of Vue's language server that EcmaScope brings along, with fixed options:
   `vueCompilerOptions` is not read, because the plugins it names would be loaded as code.
-- The compiler works in a process of its own, which Node.js keeps from writing, from starting programs and from reading
-  anything but the project, the compiler, the template parser of Angular and the tools for Vue files.
+- The compiler works in a process of its own, under the permission model of Node.js: it is refused writing through
+  `node:fs`, starting programs and reading a path outside the project, the compiler, the template parser of Angular and
+  the tools for Vue files. A link that lies inside one of these places is followed by Node.js; there EcmaScope's own
+  check holds. The permission model is a second line, not a sandbox ([SECURITY.md](SECURITY.md) says more).
 - Nothing outside the repository is read (without one: outside the workspace, the package or the folder you name), whatever
   a tsconfig or a link points to. Only to find out where the repository begins, EcmaScope looks for `.git`, `package.json` and
   `pnpm-workspace.yaml` in the folders above.

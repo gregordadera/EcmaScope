@@ -1,3 +1,5 @@
+// First, so that it runs before the compiler and everything else is loaded.
+import "./lockdown.ts";
 import ts from "typescript";
 import { answer } from "./answer.ts";
 import type { Request, WorkerMessage } from "./facts.ts";

@@ -1,6 +1,6 @@
 {
   "name": "ecmascope",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Semantic code intelligence for TypeScript and JavaScript over MCP: find symbols and usages, and export a whole-project code model.",
   "mcpName": "io.github.gregordadera/ecmascope",
   "keywords": [
@@ -40,15 +40,16 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@angular/compiler": "22.3.3",
-    "@modelcontextprotocol/server": "2.5.0",
-    "@vue/language-core": "3.4.1",
+    "@angular/compiler": "22.3.4",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@vue/language-core": "3.4.3",
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.5.0",
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@types/node": "^24.19.5",
+    "codecivitas": "0.3.0",
     "vitest": "^5.1.2"
   }
 }

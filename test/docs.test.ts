@@ -30,7 +30,7 @@ test("every place of the code SECURITY.md names exists, with the name it gives",
     for (const [, name] of names!.matchAll(/`(\w+)`/g)) expect(code, `${name} in ${file}`).toMatch(new RegExp(`\\b${name}\\b`));
   }
   const client = read("src/compiler/client.ts");
-  for (const flag of ["--permission", "--disallow-code-generation-from-strings", "--max-old-space-size", "--allow-fs-read"]) expect(client).toContain(flag);
+  for (const flag of ["--permission", "--no-experimental-sqlite", "--trace-event-file-pattern", "--diagnostic-dir", "--freeze-flags-after-init", "--disable-sigusr1", "--disallow-code-generation-from-strings", "--max-old-space-size", "--allow-fs-read"]) expect(client).toContain(flag);
   for (const flag of ["--allow-fs-write", "--allow-child-process", "--allow-worker", "--allow-addons", "--allow-wasi"]) expect(client).not.toContain(flag);
 });
 

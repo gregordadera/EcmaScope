@@ -4,6 +4,47 @@ All notable changes to EcmaScope. Versions follow [Semantic Versioning](https://
 version may change behaviour, and the notes say so. Changes to the mapping (what becomes what in the model, and how IDs
 are built) are named here and get a new mapping version in [docs/mapping.md](docs/mapping.md).
 
+## 0.1.1 · 2026-12-19
+
+Closes gaps around the compiler process and brings three dependencies up to date. The mapping is the same (version 1).
+
+### Security
+
+- The compiler process is started without the built-in `node:sqlite` (`--no-experimental-sqlite`). The permission
+  model of Node.js 24 does not cover that module: with 0.1.0 on Node.js 24, code running in that process could have
+  created SQLite databases outside the project and read those there. No way to make code run there is known. Should a
+  later Node.js offer the module all the same, the process ends before it reads any file of the project.
+- The trace file of the compiler process goes to the null device (`--trace-event-file-pattern`). Node.js 24 lets
+  `node:trace_events` write it without any right to write: with 0.1.0 on Node.js 24, code running in that process could
+  have left trace files in any folder the process may read, the project among them, and replaced files of the same
+  name there. No way to make code run there is known.
+- `process._debugProcess`, `process.kill` and `process._kill` are removed from the compiler process before anything
+  else is loaded. The permission model of Node.js 24 does not cover them: with 0.1.0 on Node.js 24, code running in
+  that process could have started the debugger of another Node.js process of the same user, EcmaScope itself among
+  them, and run code there with all of that process's rights. This was reproduced on Windows; on Linux and macOS a
+  signal does the same, as Node.js documents. No way to make code run in the compiler process is known. Should a later
+  Node.js not let one of them be removed, the process ends before it reads any file of the project.
+- The compiler process is also started with `--freeze-flags-after-init`, with `--diagnostic-dir` on the null device and
+  with `--disable-sigusr1`. With 0.1.0 on Node.js 24, code running in that process could have written files without any
+  right to write, through a flag of V8 set at run time or a snapshot of the heap near its limit. No signal starts the
+  debugger of the compiler process now.
+
+### Vue
+
+- In the templates of Vue files, an element without an end tag, such as `<img …>` or `<input …>`, no longer counts as a
+  name that leads nowhere, and a name in one of its attributes that contains the name of the tag (`@mousemove="imgMove"`)
+  finds its member again. This comes with `@vue/language-core` 3.4.3. The model of a project with Vue can therefore
+  have another revision, another count in a warning and a use more; the IDs stay the same.
+
+### MCP
+
+- Invalid parameters of a method of the protocol are answered with the error code `-32602`, no longer with `-32603`,
+  and large messages on stdin are read in linear time. Both come with `@modelcontextprotocol/server` 2.6.0.
+
+### Dependencies
+
+- `@angular/compiler` 22.3.4, `@vue/language-core` 3.4.3, `@modelcontextprotocol/server` 2.6.0.
+
 ## 0.1.0 · 2026-12-17
 
 The first release. EcmaScope reads a TypeScript or JavaScript project with the TypeScript compiler, without running

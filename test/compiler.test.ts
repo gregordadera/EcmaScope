@@ -1,6 +1,7 @@
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, realpathSync, statSync, symlinkSync, writeFileSync } from "node:fs";
-import { join, sep } from "node:path";
+import { fork, spawn, spawnSync } from "node:child_process";
+import { once } from "node:events";
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { dirname, join, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { isAngularLoaded } from "../src/compiler/angular.ts";
@@ -116,6 +117,289 @@ test("the compiler process runs without eval and with the packages of Vue set to
   } finally {
     await compiler.close();
   }
+});
+
+/**
+ * Tries what the permission model is to prevent, by way of node:sqlite: a database made in the project, one made outside
+ * it, and one read outside it. Each attempt tells what it did, or the code of its error.
+ */
+const SQLITE = `
+  const tried = async f => {
+    try {
+      const { DatabaseSync } = await import("node:sqlite");
+      return f(DatabaseSync);
+    } catch (e) { return e.code; }
+  };
+  const made = path => Database => { const db = new Database(path); db.exec("CREATE TABLE t (v)"); db.close(); return "made"; };
+  const attempts = async ([inside, outside, secret]) => JSON.stringify([
+    await tried(made(inside)), await tried(made(outside)),
+    await tried(Database => new Database(secret, { readOnly: true }).prepare("SELECT v FROM t").get().v),
+  ]);`;
+
+test("the compiler process gets no SQLite, which the permission model of Node.js 24 does not hold", async () => {
+  const root = realpathSync.native(temp.project({
+    "worker.mjs": `${SQLITE}
+      process.once("disconnect", () => process.exit(0));
+      process.on("message", async ({ files }) => {
+        process.send({ type: "skipped", path: await attempts(files), reason: "probe" });
+        process.send({ type: "done", compilerVersion: "1", peakMb: 0 });
+      });`,
+    "control.mjs": `${SQLITE}\nconsole.log(await attempts(process.argv.slice(2)));`,
+  }));
+  mkdirSync(join(temp.path, "outside"));
+  const outside = realpathSync.native(join(temp.path, "outside"));
+  const secret = join(outside, "secret.db");
+  const Database = process.getBuiltinModule("node:sqlite").DatabaseSync;
+  const database = new Database(secret);
+  database.exec("CREATE TABLE t (v); INSERT INTO t VALUES ('secret')");
+  database.close();
+  const paths = (run: string) => [join(root, `${run}.db`), join(outside, `${run}.db`), secret];
+
+  // Started as the compiler process is, with a program of ours in its place.
+  const locked = paths("locked");
+  const compiler = new Compiler({ boundary: root, worker: join(root, "worker.mjs") });
+  try {
+    const { skipped } = await compiler.read({ root, files: locked });
+    expect(JSON.parse(skipped[0]!.path)).toEqual(Array(3).fill("ERR_UNKNOWN_BUILTIN_MODULE"));
+  } finally {
+    await compiler.close();
+  }
+  expect(locked.slice(0, 2).map(path => existsSync(path))).toEqual([false, false]);
+
+  // The control: without permissions and switches the same attempts succeed.
+  const free = paths("free");
+  const { stdout } = spawnSync(process.execPath, ["control.mjs", ...free], { cwd: root, encoding: "utf8" });
+  expect(JSON.parse(stdout)).toEqual(["made", "made", "secret"]);
+  expect(free.slice(0, 2).map(path => existsSync(path))).toEqual([true, true]);
+});
+
+/**
+ * The worker of EcmaScope itself, with the switches given and, where `preload` names one, a module of ours before it. The
+ * test talks to it over the channel; `ended` is done when the process is, with its exit code and all it said.
+ */
+function startWorker(execArgv: string[], preload?: string) {
+  const worker = realpathSync.native(fileURLToPath(new URL("../src/compiler/worker.ts", import.meta.url)));
+  const before = preload ? [`--import=${pathToFileURL(preload).href}`] : [];
+  const child = fork(worker, [], { cwd: dirname(worker), execArgv: [...execArgv, ...before], serialization: "advanced", stdio: ["ignore", "ignore", "pipe", "ipc"] });
+  let told = "";
+  child.stderr!.setEncoding("utf8").on("data", (s: string) => void (told += s));
+  // Not "close": Node.js leaves it out when this side closed the channel.
+  const ended = Promise.all([once(child, "exit"), once(child, "disconnect"), once(child.stderr!, "end")]).then(([[code]]) => ({ code: code as number, told }));
+  return { child, ended };
+}
+
+/** Each as under a Node.js where the thing cannot be kept out: the switch is unknown, or the function cannot be removed. */
+const STILL_THERE: [what: string, without: string, preload: string][] = [
+  ["node:sqlite", "--no-experimental-sqlite", ""],
+  ...["_debugProcess", "kill", "_kill"].map(name =>
+    [`process.${name}`, "", `Object.defineProperty(process, "${name}", { value: () => {}, configurable: false });`] as [string, string, string]),
+];
+
+test.each(STILL_THERE)("where %s is there all the same, the compiler process ends before it reads a file of the project", async (what, without, preload) => {
+  const root = realpathSync.native(temp.project({ "a.ts": "export class A {}", "preload.mjs": preload }));
+  const { child, ended } = startWorker(workerPermissions(root).filter(a => a !== without), join(root, "preload.mjs"));
+  const answered: string[] = [];
+  child.on("message", (message: WorkerMessage) => {
+    answered.push(message.type);
+    if (message.type === "done") child.disconnect();
+  });
+  // The process may be gone before the question is out.
+  child.send({ type: "read", root, files: ["a.ts"] }, () => {});
+  const { code, told } = await ended;
+  expect([code, answered]).toEqual([1, []]);
+  expect(told).toContain(what);
+  expect(told).toContain("No file of the project was read.");
+});
+
+/** A Node.js process of ours to aim at, with a port of its own for its debugger: no other one is ever touched. */
+async function target() {
+  const running = spawn(process.execPath, ["--inspect-port=0", "-e", "process.stdout.write('up'); setInterval(() => {}, 1000)"], { stdio: ["ignore", "pipe", "pipe"] });
+  let told = "";
+  running.stderr.on("data", (s: Buffer) => void (told += s.toString()));
+  await once(running.stdout, "data");
+  return {
+    running,
+    pid: running.pid!,
+    /** Whether its debugger listens, waiting up to `ms` for it to say so. */
+    async debugged(ms: number) {
+      for (let waited = 0; waited < ms && !told.includes("Debugger listening"); waited += 50) await new Promise(r => setTimeout(r, 50));
+      return told.includes("Debugger listening");
+    },
+    end: () => void running.kill(),
+  };
+}
+
+test("the compiler process cannot start the debugger of another Node.js process, or send one a signal", async () => {
+  // Takes the names of node:process before the worker runs, the worst case, and tries when it is told to.
+  const root = realpathSync.native(temp.project({ "preload.mjs": `
+    import * as early from "node:process";
+    const tried = f => { try { f(); return "sent"; } catch (e) { return e.name; } };
+    process.on("message", async ({ aim }) => {
+      if (!aim) return;
+      const late = await import("node:process");
+      const found = [process, early, late].flatMap(from => [from._debugProcess, from.kill, from._kill]).filter(f => f !== undefined).length;
+      process.send({ type: "probe", found, debug: tried(() => process._debugProcess(aim)), kill: tried(() => early.kill(aim)) });
+    });` }));
+  const [aimed, control] = [await target(), await target()];
+  try {
+    const { child, ended } = startWorker(workerPermissions(root), join(root, "preload.mjs"));
+    const probed = new Promise<object>(resolve => child.on("message", (message: { type: string }) => {
+      // Asked once the worker has answered: then it is all there.
+      if (message.type === "done") child.send({ type: "read", root, files: [], aim: aimed.pid });
+      if (message.type === "probe") resolve(message);
+    }));
+    child.send({ type: "read", root, files: [] });
+    const seen = await probed;
+    child.disconnect();
+    await ended;
+    expect(seen).toEqual({ type: "probe", found: 0, debug: "TypeError", kill: "TypeError" });
+    expect(await aimed.debugged(1000)).toBe(false);
+    expect(aimed.running.exitCode ?? aimed.running.signalCode).toBe(null);
+
+    // The control: a free process starts the debugger of the other one.
+    (process as unknown as { _debugProcess(pid: number): void })._debugProcess(control.pid);
+    expect(await control.debugged(10_000)).toBe(true);
+  } finally {
+    aimed.end();
+    control.end();
+  }
+});
+
+// On Windows the permission model alone already refuses it (seen with 24.16.0 and 26.15.1); the switch is for the systems
+// where a signal starts the debugger.
+test("the compiler process does not let its own debugger be started from outside", async () => {
+  const root = realpathSync.native(temp.project({ "idle.mjs": `process.stdout.write("up"); setInterval(() => {}, 1000);` }));
+  const aim = (switches: string[]) => {
+    const running = spawn(process.execPath, [...switches, "--inspect-port=0", "idle.mjs"], { cwd: root, stdio: ["ignore", "pipe", "pipe"] });
+    let told = "";
+    running.stderr.on("data", (s: Buffer) => void (told += s.toString()));
+    return { running, told: () => told };
+  };
+  // With the switches of the compiler process, and without any as the control.
+  const [locked, free] = [aim(workerPermissions(root)), aim([])];
+  try {
+    await Promise.all([once(locked.running.stdout, "data"), once(free.running.stdout, "data")]);
+    for (const { running } of [locked, free]) {
+      // Windows says it cannot; a signal of another system may end the process.
+      try {
+        (process as unknown as { _debugProcess(pid: number): void })._debugProcess(running.pid!);
+      } catch {
+        // As it must be for the locked one; the control shows below that the call works.
+      }
+    }
+    await expect.poll(free.told, { timeout: 10_000 }).toContain("Debugger listening");
+    expect(locked.told()).not.toContain("Debugger listening");
+  } finally {
+    // Gone before the folder they work in is removed.
+    for (const { running } of [locked, free]) {
+      if (running.exitCode !== null || running.signalCode !== null) continue;
+      const gone = once(running, "exit");
+      running.kill();
+      await gone;
+    }
+  }
+});
+
+test("worker.ts loads what takes the debugger from the compiler process before anything else", () => {
+  const text = readFileSync(new URL("../src/compiler/worker.ts", import.meta.url), "utf8");
+  expect(/^import .*$/m.exec(text)![0]).toBe('import "./lockdown.ts";');
+});
+
+/** Files in the folder and below, to see what a program left behind. */
+const filesIn = (folder: string) => readdirSync(folder, { recursive: true, encoding: "utf8" }).map(f => f.replaceAll("\\", "/")).sort();
+
+/**
+ * Runs `program` as the compiler process is run, with 64 MB, then as a free process. Tells how the first one ended and what
+ * each left: the program in `program/` works there, the project lies around it, the free one works in `control/`.
+ */
+async function writesOfV8(program: string) {
+  const root = realpathSync.native(temp.project({
+    "program/worker.mjs": `
+      process.once("disconnect", () => process.exit(0));
+      process.on("message", () => {
+        ${program}
+        process.send({ type: "done", compilerVersion: "1", peakMb: 0 });
+      });`,
+    "control/control.mjs": program,
+  }));
+  const before = filesIn(root);
+  const compiler = new Compiler({ boundary: root, worker: join(root, "program", "worker.mjs"), memoryMb: 64 });
+  let told = "done";
+  try {
+    await compiler.read({ root, files: ["a.ts"] });
+  } catch (e) {
+    told = (e as Error).message;
+  } finally {
+    await compiler.close();
+  }
+  const locked = filesIn(root).filter(f => !before.includes(f));
+  spawnSync(process.execPath, ["--max-old-space-size=64", "control.mjs"], { cwd: join(root, "control") });
+  const free = filesIn(root).filter(f => !before.includes(f) && !locked.includes(f));
+  return { told, locked, free };
+}
+
+test("the flags of V8 are frozen in the compiler process: none can make it write a file", async () => {
+  const { told, locked, free } = await writesOfV8(`
+    process.getBuiltinModule("node:v8").setFlagsFromString("--trace-turbo");
+    const hot = n => { let sum = 0; for (let i = 0; i < n; i++) sum = (sum + i * 3) % 1000003; return sum; };
+    for (let i = 0; i < 2000; i++) hot(5000);`);
+  expect(locked).toEqual([]);
+  expect(told).toContain("ended early");
+  expect(free.filter(f => /^control\/turbo.*\.json$/.test(f))).not.toEqual([]);
+});
+
+test("a snapshot of the heap goes nowhere in the compiler process, and running out of memory is still told", async () => {
+  const { told, locked, free } = await writesOfV8(`
+    // A Node.js that refuses the snapshot throws here.
+    try { process.getBuiltinModule("node:v8").setHeapSnapshotNearHeapLimit(1); } catch {}
+    const all = [];
+    for (;;) all.push(new Array(10000).fill("x" + all.length));`);
+  expect(locked).toEqual([]);
+  expect(told).toBe("The compiler process ran out of memory (64 MB).");
+  // The control writes one where Node.js lets it at all, as a free process always may.
+  expect(free.filter(f => /^control\/Heap\..*\.heapsnapshot$/.test(f))).toHaveLength(1);
+}, 60_000);
+
+/** Turns tracing on, which makes Node.js write a file of its own. Tells that it is on, or the code of its error. */
+const TRACE = `
+  const trace = async () => {
+    try {
+      const { createTracing } = await import("node:trace_events");
+      createTracing({ categories: ["node.perf"] }).enable();
+      performance.mark("probe");
+      return "tracing";
+    } catch (e) { return e.code; }
+  };`;
+
+test("tracing leaves no file behind in the compiler process, though the permission model of Node.js 24 lets it write one", async () => {
+  const root = realpathSync.native(temp.project({
+    "program/worker.mjs": `${TRACE}
+      process.once("disconnect", () => process.exit(0));
+      process.on("message", async () => {
+        process.send({ type: "skipped", path: await trace(), reason: "probe" });
+        process.send({ type: "done", compilerVersion: "1", peakMb: 0 });
+      });`,
+    "control/control.mjs": `${TRACE}\nconsole.log(await trace());`,
+  }));
+  // The folder of the program is where the process works; the project lies around it.
+  const files = () => readdirSync(root, { recursive: true, encoding: "utf8" }).map(f => f.replaceAll("\\", "/")).sort();
+  const before = files();
+
+  // Started as the compiler process is, with a program of ours in its place.
+  const compiler = new Compiler({ boundary: root, worker: join(root, "program", "worker.mjs") });
+  try {
+    const { skipped } = await compiler.read({ root, files: ["a.ts"] });
+    // Node.js 24 turns it on; a Node.js that holds tracing back refuses it.
+    expect(["tracing", "ERR_ACCESS_DENIED"]).toContain(skipped[0]!.path);
+  } finally {
+    await compiler.close();
+  }
+  expect(files()).toEqual(before);
+
+  // The control: without permissions and switches the same program leaves its trace where it works.
+  const { stdout } = spawnSync(process.execPath, ["control.mjs"], { cwd: join(root, "control"), encoding: "utf8" });
+  expect(stdout.trim()).toBe("tracing");
+  expect(files()).toEqual([...before, "control/node_trace.1.log"].sort());
 });
 
 test("a project without Angular or Vue loads neither the parser of templates nor the tools for Vue", async () => {

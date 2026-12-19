@@ -1,6 +1,6 @@
 import { fork, type ChildProcess } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { constants, getPriority, setPriority } from "node:os";
+import { constants, devNull, getPriority, setPriority } from "node:os";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { COMPILER_MEMORY_MB, COMPILER_SILENCE_MS } from "../limits.ts";
@@ -389,13 +389,23 @@ const LOADED_WITH = new Set<string>(["@vue/language-core"]);
 const NEVER_LOADED = new Set(["@babel/types"]);
 
 /**
- * Node.js itself keeps the process from writing, from starting programs and from reading anything but the project, its mates
- * and our own code. The code in here asks for nothing else: this holds even where it has a mistake.
+ * The switches of the process. Node.js refuses it writing through node:fs, starting programs and reading a path outside the
+ * project, its mates and our own code. The code in here asks for nothing else. The permission model is a second line, not a
+ * sandbox (SECURITY.md): among other things it follows links.
+ *
+ * What it does not cover has a switch of its own (seen with Node.js 24.16.0 and 26.15.1):
+ * - node:sqlite opens any database and creates it (24): the process gets no such module.
+ * - node:trace_events writes a trace file (24): it goes to the null device.
+ * - v8.setHeapSnapshotNearHeapLimit writes a snapshot of the heap (24): to the null device too.
+ * - v8.setFlagsFromString can make V8 write files (24 and 26): the flags are frozen, and such a call ends the process.
+ * - A signal starts the debugger of a Node.js process (Linux and macOS): this one does not listen for it.
+ * What starts the debugger of another process is taken from this one in lockdown.ts.
  */
 export function workerPermissions(boundary: string): string[] {
   const own = realpathSync.native(join(import.meta.dirname, ".."));
   const readable = [boundary, own, ...MATES.flatMap(mate => readableFor(mate, own))];
-  return ["--permission", ...[...new Set(readable)].map(path => `--allow-fs-read=${path}`)];
+  const closed = ["--no-experimental-sqlite", `--trace-event-file-pattern=${devNull}`, `--diagnostic-dir=${devNull}`, "--freeze-flags-after-init", "--disable-sigusr1"];
+  return ["--permission", ...closed, ...[...new Set(readable)].map(path => `--allow-fs-read=${path}`)];
 }
 
 /** The folder of a mate, and the places where Node.js looks for it: package managers put it beside us, above us or behind a link. */
